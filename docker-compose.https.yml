@@ -1,0 +1,12 @@
+# HTTPS on the server, on top of docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+# Then the site is https://34-154-57-202.sslip.io/. It needs the certificate on the host first
+# (frontend/nginx-https.conf says how it is made).
+services:
+  frontend:
+    ports:
+      - "443:443"
+    volumes:
+      - ./frontend/nginx-https.conf:/etc/nginx/conf.d/default.conf:ro
+      # live/ holds links into archive/, so the whole folder is mounted.
+      - /etc/letsencrypt:/etc/letsencrypt:ro
